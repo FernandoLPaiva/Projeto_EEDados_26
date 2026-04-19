@@ -1,0 +1,78 @@
+public class Processo {
+
+  private int protocolo;
+  private String solicitante;
+  private String tipoServico;
+  private int prioridade;
+  private String dataHora;
+  private static int contador = 0;
+
+  public Processo(String solicitante, String tipoServico,int prioridade){
+    contador ++;
+    this.protocolo = contador;
+    this.solicitante = solicitante;
+    this.tipoServico = tipoServico;
+    this.prioridade = prioridade;
+    
+  }
+
+  public int getProtocolo(){
+    return protocolo;
+  }
+  
+  public String getSolicitante(){
+    return solicitante;
+  }
+
+  public String getTipoServico(){
+    return tipoServico;
+  }
+
+  public int getPrioridade() {
+    return prioridade;
+  }
+
+  public String getDataHora(){
+    return dataHora;
+  }
+
+  public void setSolicitante(String solicitante){
+    this.solicitante = solicitante;
+  }
+
+  public void setTipoServico(String tipoServico){
+    this.tipoServico = tipoServico;
+  }
+
+  public void setPrioridade(int prioridade) {
+    this.prioridade = prioridade;
+  }
+
+  public void setDataHora(String dataHora){
+    this.dataHora = dataHora;
+  }
+
+  @Override
+  public String toString(){
+    return String.format("[#%03d] %s | %s | %d | %s", protocolo, solicitante, tipoServico, prioridade, dataHora + "\n");
+  }
+
+  @Override
+  public boolean equals(Object obj) {
+    // Verifica se é o mesmo objeto
+    if (this == obj) {
+        return true;
+    }
+
+    // Verifica se é nulo ou de outra classe
+    if (obj == null || getClass() != obj.getClass()) {
+        return false;
+    }
+
+    // Passar  para Processo
+    Processo outro = (Processo) obj;
+
+    // Compara Protocolo
+    return this.protocolo == outro.protocolo;
+  }
+}
