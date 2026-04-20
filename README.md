@@ -46,18 +46,6 @@ O sistema deve ser capaz de:
 
 ---
 
-## Estrutura do Projeto
-
-```
-/src
-  ├── VetorDinamico.java
-  ├── Pilha.java
-  ├── Processo.java
-  ├── Main.java
-```
-
----
-
 ## Observações
 
 Este projeto foi desenvolvido como atividade acadêmica para aplicação prática de estruturas de dados em um cenário realista de sistemas de atendimento.
