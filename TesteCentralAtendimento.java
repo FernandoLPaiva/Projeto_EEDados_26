@@ -13,7 +13,7 @@ public class TesteCentralAtendimento {
       System.out.println("1 - Abrir Processo \n2 - Atender Próximo \n3 - Desfazer Último Atendimento \n4 - Listar Pendentes \n5 - Listar Histórico \n0 - Sair \nEscolha: ");
       
       opcao = sc.nextInt();
-      sc.nextLine(); // limpar buffer
+      sc.nextLine();
 
       
        switch (opcao) {
