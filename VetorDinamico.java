@@ -21,6 +21,10 @@ public class VetorDinamico {
     return ocupacao == 0;
   }
 
+   public int tamanho(){
+    return ocupacao;
+  }
+
   public void redimensionar(int novacapacidade){
     Processo[] temp = new Processo[novacapacidade];  
     for(int i = 0; i < ocupacao; i++){
@@ -64,7 +68,17 @@ public class VetorDinamico {
     return dados[ocupacao - 1];
   }
 
+  public Processo obter(int o){
+  if(o < 0 || o >= ocupacao){
+    return null;
+  }
+  return dados[o];
+}
+
   public String listar(){
+    if(vetorVazio()) {
+      return "Vetor Vazio";
+    }
     String s = "";
     for(int i = 0; i < ocupacao; i++){
       s += dados[i] + "\n";

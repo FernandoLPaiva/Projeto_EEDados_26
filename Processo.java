@@ -1,3 +1,6 @@
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 public class Processo {
 
   private int protocolo;
@@ -13,7 +16,8 @@ public class Processo {
     this.solicitante = solicitante;
     this.tipoServico = tipoServico;
     this.prioridade = prioridade;
-    
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+    this.dataHora = LocalDateTime.now().format(formatter);
   }
 
   public int getProtocolo(){
