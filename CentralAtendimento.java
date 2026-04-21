@@ -17,20 +17,29 @@ public class CentralAtendimento {
   }
 
   public Processo atenderProximo(){
+    try {
     Processo atendido = pilhaPrincipal.pop();
 
     if (atendido != null) {
       pilhaAuxiliar.push(atendido);
     }
+
     return atendido;
+
+  } catch (PilhaVaziaException e) {
+    System.out.println("Nenhum processo");
+    return null;
+  }
   }
 
   public void desfazerUltimoAtendimento(){
-    Processo atendido = pilhaAuxiliar.pop();
-    
-    if (atendido != null) {
-      pilhaPrincipal.push(atendido);
+    if (pilhaAuxiliar.tamanho() ==0) {
+      System.out.println("Nada para desfazer!");
+      return;
     }
+
+    Processo atendido = pilhaAuxiliar.pop();
+    pilhaPrincipal.push(atendido);
   }
 
   public void listarPendentes() {

@@ -24,10 +24,16 @@ public class PilhaProcesso {
   }
 
   public Processo pop(){
+    if (pilhaVazia()) {
+    throw new PilhaVaziaException("Pilha vazia!");
+    }
     return dados.reduz();
   }
 
   public Processo peek(){
+    if (pilhaVazia()) {
+    throw new PilhaVaziaException("Pilha vazia!");
+    }
     return dados.ultimoProcesso();
   }
 

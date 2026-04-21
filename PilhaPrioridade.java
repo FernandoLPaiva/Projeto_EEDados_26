@@ -36,7 +36,7 @@ public class PilhaPrioridade {
       return baixa.pop();
     } 
     else {
-      return null;
+      throw new PilhaVaziaException("Pilha vazia!");
     }
   }
     
@@ -51,7 +51,7 @@ public class PilhaPrioridade {
       return baixa.peek();
     } 
     else {
-      return null;
+      throw new PilhaVaziaException("Pilha vazia!");
     }
   }
 

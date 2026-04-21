@@ -58,7 +58,18 @@ public class Processo {
 
   @Override
   public String toString(){
-    return String.format("[#%03d] %s | %s | %d | %s", protocolo, solicitante, tipoServico, prioridade, dataHora + "\n");
+    String nivel = "";
+
+    if (prioridade == 1) {
+      nivel = "Baixa";
+    }
+    else if (prioridade == 2) {
+      nivel = "Normal";
+    }
+    else if (prioridade == 3) {
+      nivel = "Urgente";
+    }
+    return String.format("[#%03d] %s | %s | %s | %s", protocolo, solicitante, tipoServico, nivel, dataHora + "\n");
   }
 
   @Override

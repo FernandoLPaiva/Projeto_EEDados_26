@@ -5,6 +5,7 @@ public class TesteCentralAtendimento {
 
     
     CentralAtendimento central = new CentralAtendimento();
+
     Scanner sc = new Scanner(System.in);
     int opcao;
 
@@ -35,7 +36,11 @@ public class TesteCentralAtendimento {
           break;
 
         case 2:
-          System.out.println("Atendido: " + central.atenderProximo());
+          Processo atendido = central.atenderProximo();
+
+          if (atendido != null) {
+            System.out.println("Atendido: " + atendido);
+          }
           break;
 
         case 3:
