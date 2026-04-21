@@ -45,12 +45,12 @@ public class TesteCentralAtendimento {
 
         case 4:
           System.out.println("\nPendentes:");
-          System.out.println(central.listarPendentes());
+          central.listarPendentes();
           break;
 
         case 5:
           System.out.println("\nHistórico:");
-          System.out.println(central.listarHistorico());
+          central.listarHistorico();
           break;
 
         case 0:

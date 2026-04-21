@@ -1,38 +1,43 @@
 public class CentralAtendimento {
 
-  private PilhaProcesso pilhaPrincipal;
-  private PilhaProcesso pilhaAuxiliar;
+  private PilhaPrioridade pilhaPrincipal;
+  private PilhaPrioridade pilhaAuxiliar;
 
   public CentralAtendimento(){
-    this.pilhaPrincipal = new PilhaProcesso();
-    this.pilhaAuxiliar = new PilhaProcesso();
+    this.pilhaPrincipal = new PilhaPrioridade();
+    this.pilhaAuxiliar = new PilhaPrioridade();
   }
 
   public void abrirProcesso(Processo p){
     pilhaPrincipal.push(p);
     
-    while (!pilhaAuxiliar.pilhaVazia()) {
+    while (pilhaAuxiliar.tamanho() > 0) {
       pilhaAuxiliar.pop();
     }
   }
 
   public Processo atenderProximo(){
     Processo atendido = pilhaPrincipal.pop();
-    pilhaAuxiliar.push(atendido);
 
+    if (atendido != null) {
+      pilhaAuxiliar.push(atendido);
+    }
     return atendido;
   }
 
   public void desfazerUltimoAtendimento(){
     Processo atendido = pilhaAuxiliar.pop();
-    pilhaPrincipal.push(atendido);
+    
+    if (atendido != null) {
+      pilhaPrincipal.push(atendido);
+    }
   }
 
-  public String listarPendentes() {
-    return pilhaPrincipal.imprimir();
+  public void listarPendentes() {
+    pilhaPrincipal.listar();
   }
 
-  public String listarHistorico() {
-    return pilhaAuxiliar.imprimir();
+  public void listarHistorico() {
+    pilhaAuxiliar.listar();
   }
 }
